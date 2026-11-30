@@ -69,30 +69,50 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
 
     // EXPERIENCE
     renderSectionHeader('Experience');
-    doc.setFont('times', 'bold');
-    doc.setFontSize(10);
-    doc.text('Full Stack Web Development Intern', leftMargin, y);
-    doc.setFont('times', 'normal');
-    doc.text('Present', rightMargin, y, { align: 'right' });
-    y += 4;
-    doc.setFont('times', 'bold');
-    doc.setFontSize(9.5);
-    doc.text('Technoster Technology Institute', leftMargin, y);
-    y += 4.2;
-
-    const expBullets = [
-      'Currently working on live projects, developing and optimizing full-stack features using React.js and modern technologies.',
-      'Collaborating on real-world development tasks while following professional development and project practices.',
-      'Developing scalable frontend and backend architectures, RESTful APIs, and solving practical coding challenges.'
+    const expList = [
+      {
+        role: 'Full Stack Web Developer',
+        period: 'Present',
+        company: 'Affobe',
+        bullets: [
+          'Working on live production web projects, developing and optimizing scalable full-stack features using React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB.',
+          'Building and integrating RESTful APIs and databases to deliver fast, responsive, and reliable user experiences.',
+          'Collaborating with the engineering team to deploy production-ready code following clean architecture standards.'
+        ]
+      },
+      {
+        role: 'Full Stack Web Development Intern',
+        period: 'Completed',
+        company: 'Technoster Technology Institute',
+        bullets: [
+          'Developed full-stack web modules using React.js, Node.js, and RESTful APIs on real-world tasks.',
+          'Gained hands-on experience in database integration, debugging, and clean coding practices.'
+        ]
+      }
     ];
-    doc.setFont('times', 'normal');
-    expBullets.forEach((bullet) => {
-      doc.text('•', leftMargin + 2, y);
-      const splitB = doc.splitTextToSize(bullet, contentWidth - 8);
-      doc.text(splitB, leftMargin + 6, y);
-      y += splitB.length * 4.2;
+
+    expList.forEach((exp, eIdx) => {
+      doc.setFont('times', 'bold');
+      doc.setFontSize(10);
+      doc.text(exp.role, leftMargin, y);
+      doc.setFont('times', 'normal');
+      doc.text(exp.period, rightMargin, y, { align: 'right' });
+      y += 4;
+      doc.setFont('times', 'bold');
+      doc.setFontSize(9.5);
+      doc.text(exp.company, leftMargin, y);
+      y += 4.2;
+
+      doc.setFont('times', 'normal');
+      exp.bullets.forEach((bullet) => {
+        doc.text('•', leftMargin + 2, y);
+        const splitB = doc.splitTextToSize(bullet, contentWidth - 8);
+        doc.text(splitB, leftMargin + 6, y);
+        y += splitB.length * 4.1;
+      });
+      if (eIdx < expList.length - 1) y += 2.5;
     });
-    y += 3.5;
+    y += 3.0;
 
     // EDUCATION
     renderSectionHeader('Education');
@@ -366,16 +386,28 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
 
                 <div className="mb-6">
                   <h2 className="text-lg font-bold uppercase border-b-2 border-black mb-3 text-black">Experience</h2>
-                  <div className="mb-2">
+                  <div className="mb-3">
+                    <div className="flex justify-between items-baseline mb-0.5">
+                      <h3 className="font-bold text-black text-base">Full Stack Web Developer</h3>
+                      <span className="text-sm text-black font-medium">Present</span>
+                    </div>
+                    <p className="text-sm font-semibold text-black mb-1.5">Affobe</p>
+                    <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
+                      <li>Working on live production web projects, developing and optimizing scalable full-stack features using React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB.</li>
+                      <li>Building and integrating RESTful APIs and databases to deliver fast, responsive, and reliable user experiences.</li>
+                      <li>Collaborating with the engineering team to deploy production-ready code following clean architecture standards.</li>
+                    </ul>
+                  </div>
+
+                  <div>
                     <div className="flex justify-between items-baseline mb-0.5">
                       <h3 className="font-bold text-black text-base">Full Stack Web Development Intern</h3>
-                      <span className="text-sm text-black font-medium">Present</span>
+                      <span className="text-sm text-black font-medium">Completed</span>
                     </div>
                     <p className="text-sm font-semibold text-black mb-1.5">Technoster Technology Institute</p>
                     <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
-                      <li>Currently working on live projects, developing and optimizing full-stack features using React.js and modern technologies.</li>
-                      <li>Collaborating on real-world development tasks while following professional development and project practices.</li>
-                      <li>Developing scalable frontend and backend architectures, RESTful APIs, and solving practical coding challenges.</li>
+                      <li>Developed full-stack web modules using React.js, Node.js, and RESTful APIs on real-world tasks.</li>
+                      <li>Gained hands-on experience in database integration, debugging, and clean coding practices.</li>
                     </ul>
                   </div>
                 </div>

@@ -4,15 +4,24 @@ import { Briefcase, ChevronRight } from 'lucide-react';
 
 const experiences = [
   {
+    role: 'Full Stack Web Developer',
+    company: 'Affobe',
+    period: 'Present',
+    description: 'Working on live production web projects, developing scalable full-stack solutions, and delivering reliable user experiences.',
+    highlights: [
+      'Developing and optimizing live production applications using React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB',
+      'Building scalable RESTful APIs and responsive interfaces tailored to real-world business requirements',
+      'Collaborating with the engineering team to ship clean, maintainable, production-ready code'
+    ]
+  },
+  {
     role: 'Full Stack Web Development Intern',
     company: 'Technoster Technology Institute',
-    period: 'Present',
-    description: 'Currently working on live projects and collaborating on real-world development tasks with professional practices.',
+    period: 'Completed',
+    description: 'Completed hands-on full-stack internship focused on core web development and real-world project practices.',
     highlights: [
-      'Currently working on live projects, developing and optimizing full-stack features',
-      'Collaborating on real-world development tasks while following professional development and project practices',
-      'Developing scalable frontend and backend architectures while solving practical coding challenges',
-      'Ensuring high code quality, maintainability, and clean architecture standards'
+      'Built full-stack web modules with React.js, Node.js, and RESTful APIs',
+      'Gained practical experience in database integration, debugging, and clean coding standards'
     ]
   }
 ];
