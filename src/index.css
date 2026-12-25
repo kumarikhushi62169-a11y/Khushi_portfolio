@@ -13,10 +13,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
   
   body {
-    @apply bg-light text-slate-800 transition-colors duration-300 antialiased relative;
+    @apply bg-light text-slate-800 transition-colors duration-300 antialiased relative overflow-x-clip;
   }
 
   .dark body {
@@ -25,12 +26,13 @@
 }
 
 .glass-card {
-  @apply bg-white/40 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xl rounded-[32px];
+  @apply bg-white/40 dark:bg-white/5 backdrop-blur-xl border border-black/5 dark:border-white/10 shadow-xl rounded-2xl sm:rounded-3xl lg:rounded-[32px];
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   @apply bg-transparent;
@@ -39,6 +41,39 @@
   @apply bg-slate-300 dark:bg-slate-700 rounded-full;
 }
 ::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}
+
+/* Visible Horizontal Scrollbar for Spreadsheets */
+.sheet-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #e2e8f0;
+}
+.dark .sheet-scroll {
+  scrollbar-color: #475569 #1e293b;
+}
+.sheet-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+  -webkit-appearance: none;
+}
+.sheet-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+.dark .sheet-scroll::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+.dark .sheet-scroll::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+.sheet-scroll::-webkit-scrollbar-thumb:hover {
   @apply bg-primary;
 }
 

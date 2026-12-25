@@ -138,24 +138,24 @@ export default function Services({ onHireService }: ServicesProps) {
   const showDataEntry = activeTab === 'All Services' || activeTab === 'Data Entry';
 
   return (
-    <section id="services" className="py-24 bg-transparent" ref={ref}>
+    <section id="services" className="py-16 sm:py-20 lg:py-24 bg-transparent" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">What I Do</h2>
+        <div className="text-center mb-10 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">What I Do</h2>
           <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
-          <p className="mt-6 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400">
+          <p className="mt-5 sm:mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400">
             Full Stack, Frontend &amp; Backend Development alongside Graphic Design and Data Entry services built for modern businesses.
           </p>
 
           {/* Service Category Tabs */}
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+          <div className="mt-6 sm:mt-8 flex flex-wrap justify-center gap-2 sm:gap-2.5">
             {SERVICE_TABS.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   activeTab === tab
                     ? 'bg-primary text-white shadow-lg shadow-primary/30 scale-105'
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-primary dark:hover:text-primary shadow-sm border border-slate-200 dark:border-slate-700'
@@ -169,7 +169,7 @@ export default function Services({ onHireService }: ServicesProps) {
 
         {/* Existing Development Services Grid (Full stack project, Frontend Development, Backend Development) */}
         {showDevGrid && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {filteredDevServices.map((service, index) => {
               const Icon = service.icon;
               return (
@@ -207,11 +207,11 @@ export default function Services({ onHireService }: ServicesProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.5 }}
-            className={showDevGrid ? 'mt-20 pt-16 border-t border-slate-200/80 dark:border-slate-800' : 'mt-4'}
+            className={showDevGrid ? 'mt-14 pt-12 sm:mt-20 sm:pt-16 border-t border-slate-200/80 dark:border-slate-800' : 'mt-4'}
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-2 text-primary font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
                   <Palette size={17} /> Graphic Design
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3">
@@ -224,7 +224,7 @@ export default function Services({ onHireService }: ServicesProps) {
               <button
                 type="button"
                 onClick={() => handleHire('Graphic Design')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-2xl text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-2xl text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
               >
                 Hire Me for Graphic Design <ArrowRight size={16} />
               </button>
@@ -293,7 +293,7 @@ export default function Services({ onHireService }: ServicesProps) {
                 </div>
               </div>
 
-              <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 <AnimatePresence mode="popLayout">
                   {filteredGdSamples.map((sample) => (
                     <motion.div
@@ -373,11 +373,11 @@ export default function Services({ onHireService }: ServicesProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.5 }}
-            className="mt-20 pt-16 border-t border-slate-200/80 dark:border-slate-800"
+            className="mt-14 pt-12 sm:mt-20 sm:pt-16 border-t border-slate-200/80 dark:border-slate-800"
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-2 text-primary font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
                   <FileSpreadsheet size={17} /> Data Entry
                 </div>
                 <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-3">
@@ -390,7 +390,7 @@ export default function Services({ onHireService }: ServicesProps) {
               <button
                 type="button"
                 onClick={() => handleHire('Data Entry')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-2xl text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-2xl text-sm font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all cursor-pointer shrink-0"
               >
                 Hire Me for Data Entry <ArrowRight size={16} />
               </button>
@@ -446,24 +446,26 @@ export default function Services({ onHireService }: ServicesProps) {
                 </span>
               </div>
 
-              <div className="grid lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
                 {DATA_ENTRY_SAMPLES.map((demo) => (
-                  <div key={demo.id} className="glass-card p-5 flex flex-col gap-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
+                  <div key={demo.id} className="glass-card p-4 sm:p-5 flex flex-col gap-4 min-w-0 max-w-full overflow-hidden">
+                    <div className="flex items-start justify-between gap-3 min-w-0">
+                      <div className="min-w-0">
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-primary mb-1">
                           {demo.rowsLabel}
                         </p>
-                        <h5 className="text-base font-bold text-slate-900 dark:text-white">
+                        <h5 className="text-base font-bold text-slate-900 dark:text-white break-words">
                           {demo.title}
                         </h5>
-                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed break-words">
                           {demo.description}
                         </p>
                       </div>
                     </div>
 
-                    <SpreadsheetPreview type={demo.previewType} />
+                    <div className="w-full min-w-0">
+                      <SpreadsheetPreview type={demo.previewType} />
+                    </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800 mt-auto">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -499,21 +501,21 @@ export default function Services({ onHireService }: ServicesProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPreviewSample(null)}
-            className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 dark:border-slate-700"
+              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-                <div>
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                <div className="min-w-0">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                     {previewSample.filterCategory}
                   </span>
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
                     {previewSample.title}
                   </h4>
                 </div>
@@ -521,25 +523,25 @@ export default function Services({ onHireService }: ServicesProps) {
                   type="button"
                   onClick={() => setPreviewSample(null)}
                   aria-label="Close preview"
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
                 >
                   <X size={18} />
                 </button>
               </div>
-              <div className="bg-slate-100 dark:bg-slate-950 flex items-center justify-center max-h-[60vh] overflow-hidden">
+              <div className="bg-slate-100 dark:bg-slate-950 flex items-center justify-center overflow-y-auto flex-1 min-h-0">
                 <img
                   src={previewSample.image}
                   alt={previewSample.title}
                   referrerPolicy="no-referrer"
-                  className="max-h-[60vh] w-full object-contain"
+                  className="max-h-[55vh] sm:max-h-[60vh] w-full object-contain"
                 />
               </div>
-              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="space-y-1.5">
-                  <p className="text-sm text-slate-600 dark:text-slate-300">
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 shrink-0">
+                <div className="space-y-1.5 min-w-0">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                     {previewSample.description}
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
                     Demo preview · Format: {previewSample.format} · {previewSample.deliverables.join(' · ')}
                   </p>
                 </div>
@@ -549,7 +551,7 @@ export default function Services({ onHireService }: ServicesProps) {
                     setPreviewSample(null);
                     handleHire('Graphic Design');
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0"
                 >
                   Hire Me <ArrowRight size={15} />
                 </button>

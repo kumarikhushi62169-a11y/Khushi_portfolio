@@ -11,11 +11,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-white/5 dark:bg-slate-900/10 backdrop-blur-xl border-t border-black/5 dark:border-white/10 pt-16 pb-8 relative overflow-hidden">
+    <footer className="bg-white/5 dark:bg-slate-900/10 backdrop-blur-xl border-t border-black/5 dark:border-white/10 pt-12 sm:pt-16 pb-24 sm:pb-8 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 mb-10 sm:mb-12">
           {/* Brand */}
-          <div className="md:col-span-1">
+          <div className="sm:col-span-2 md:col-span-1">
             <a href="#home" className="text-2xl font-bold tracking-tighter text-slate-900 dark:text-white mb-4 block">
               KHUSHI<span className="text-primary">.</span>
             </a>
@@ -95,7 +95,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="border-t border-slate-200 dark:border-slate-800 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <p className="text-slate-500 dark:text-slate-500 text-sm">
             &copy; {new Date().getFullYear()} Khushi. All rights reserved.
           </p>

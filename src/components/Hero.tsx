@@ -28,22 +28,22 @@ export default function Hero({ onOpenResume }: HeroProps) {
   }, []);
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden" ref={heroRef}>
+    <section id="home" className="relative min-h-[100svh] flex items-center pt-24 pb-16 sm:pt-28 lg:pt-20 overflow-hidden" ref={heroRef}>
       {/* Background blobs */}
-      <div className="absolute top-1/4 -left-64 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob dark:bg-primary/10 dark:mix-blend-normal"></div>
-      <div className="absolute top-1/3 -right-64 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000 dark:bg-secondary/10 dark:mix-blend-normal"></div>
-      <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-accent/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000 dark:bg-accent/10 dark:mix-blend-normal"></div>
+      <div className="absolute top-1/4 -left-64 w-96 h-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob dark:bg-primary/10 dark:mix-blend-normal pointer-events-none"></div>
+      <div className="absolute top-1/3 -right-64 w-96 h-96 bg-secondary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000 dark:bg-secondary/10 dark:mix-blend-normal pointer-events-none"></div>
+      <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-accent/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000 dark:bg-accent/10 dark:mix-blend-normal pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           <div className="order-2 lg:order-1 flex flex-col justify-center text-center lg:text-left">
-            <span className="hero-text text-accent font-mono text-sm tracking-widest uppercase mb-4 block">
+            <span className="hero-text text-accent font-mono text-xs sm:text-sm tracking-widest uppercase mb-3 sm:mb-4 block">
               Welcome to my world
             </span>
-            <h1 className="hero-text text-5xl md:text-6xl font-bold text-slate-900 dark:text-white mb-4 leading-[1.1]">
+            <h1 className="hero-text text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white mb-4 leading-[1.1]">
               Hi, I'm <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">KHUSHI</span>
             </h1>
-            <div className="hero-text text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-400 mb-6 flex items-center justify-center lg:justify-start space-x-2 h-12">
+            <div className="hero-text text-lg sm:text-xl md:text-2xl font-medium text-slate-600 dark:text-slate-400 mb-5 sm:mb-6 flex items-center justify-center lg:justify-start gap-2 min-h-[3.5rem] sm:min-h-[3rem]">
               <TypeAnimation
                 sequence={[
                   'Full Stack Developer',
@@ -69,30 +69,30 @@ export default function Hero({ onOpenResume }: HeroProps) {
                 speed={50}
                 repeat={Infinity}
               />
-              <span className="w-2 h-2 bg-primary rounded-full animate-pulse mt-1"></span>
+              <span className="w-2 h-2 bg-primary rounded-full animate-pulse mt-1 shrink-0"></span>
             </div>
-            <p className="hero-text text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-md mx-auto lg:mx-0 leading-relaxed">
+            <p className="hero-text text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 max-w-md mx-auto lg:mx-0 leading-relaxed">
               I am a passionate Full Stack Developer with experience in developing modern web applications. I solve real-world problems through scalable software.
             </p>
             
-            <div className="hero-text flex flex-wrap gap-4 justify-center lg:justify-start mb-10 pt-4">
+            <div className="hero-text flex flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start mb-8 sm:mb-10 pt-2">
               <a
                 href="#contact"
-                className="px-8 py-3.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-sm shadow-xl hover:scale-105 transition-transform flex items-center justify-center"
+                className="px-6 sm:px-8 py-3 sm:py-3.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-2xl font-bold text-sm shadow-xl hover:scale-105 transition-transform flex items-center justify-center"
               >
                 Hire Me
               </a>
               <button
                 type="button"
                 onClick={onOpenResume}
-                className="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 sm:px-8 py-3 sm:py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download size={18} className="text-white" />
                 Resume
               </button>
             </div>
 
-            <div className="hero-text flex items-center gap-4 justify-center lg:justify-start">
+            <div className="hero-text flex flex-wrap items-center gap-3 sm:gap-4 justify-center lg:justify-start">
               <a
                 href="https://github.com/kumarikhushi62169-a11y"
                 target="_blank"
@@ -134,9 +134,9 @@ export default function Hero({ onOpenResume }: HeroProps) {
             </div>
           </div>
           
-          <div className="order-1 lg:order-2 flex justify-center items-center">
+          <div className="order-1 lg:order-2 flex justify-center items-center px-4 sm:px-0">
             <motion.div 
-              className="relative w-72 h-72 md:w-96 md:h-96"
+              className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-88 md:h-88 lg:w-96 lg:h-96"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.2 }}
@@ -148,21 +148,21 @@ export default function Hero({ onOpenResume }: HeroProps) {
               
               {/* Floating badges */}
               <motion.div 
-                className="absolute top-10 -left-6 glass-card px-4 py-2 flex items-center gap-2"
+                className="absolute top-6 -left-2 sm:top-10 sm:-left-6 glass-card px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2"
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                <span className="text-sm font-medium dark:text-white">Available for work</span>
+                <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 bg-green-500 rounded-full shrink-0"></div>
+                <span className="text-xs sm:text-sm font-medium dark:text-white whitespace-nowrap">Available for work</span>
               </motion.div>
               
               <motion.div 
-                className="absolute bottom-12 -right-6 glass-card p-3"
+                className="absolute bottom-6 -right-2 sm:bottom-12 sm:-right-6 glass-card p-2.5 sm:p-3"
                 animate={{ y: [0, 15, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               >
-                <span className="text-2xl font-bold text-primary dark:text-accent block text-center">1+</span>
-                <span className="text-xs text-slate-500 dark:text-slate-400">Years Exp.</span>
+                <span className="text-xl sm:text-2xl font-bold text-primary dark:text-accent block text-center">1+</span>
+                <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">Years Exp.</span>
               </motion.div>
             </motion.div>
           </div>

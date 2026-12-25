@@ -139,19 +139,19 @@ export default function Certifications() {
     : certificatesData.filter(c => c.category === activeCategory);
 
   return (
-    <section id="certificates" className="py-24 relative overflow-hidden" ref={ref}>
+    <section id="certificates" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden" ref={ref}>
       {/* Background Decorative Blurs */}
       <div className="absolute -left-64 top-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full mix-blend-multiply filter blur-3xl opacity-50 dark:bg-primary/5 pointer-events-none" />
       <div className="absolute -right-64 bottom-1/4 w-96 h-96 bg-accent/10 rounded-full mix-blend-multiply filter blur-3xl opacity-40 dark:bg-accent/5 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary dark:bg-primary/20 text-xs font-semibold uppercase tracking-wider mb-3">
             <Award size={14} />
             Verified Credentials
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
             Certifications
           </h2>
           <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mb-4"></div>
@@ -160,12 +160,12 @@ export default function Certifications() {
           </p>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap justify-center gap-2 mt-8">
+          <div className="flex flex-wrap justify-center gap-2 mt-6 sm:mt-8">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   activeCategory === cat
                     ? 'bg-primary text-white shadow-md shadow-primary/30 scale-105'
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-primary dark:hover:text-primary border border-slate-200 dark:border-slate-700'
@@ -180,7 +180,7 @@ export default function Certifications() {
         {/* Certification Cards Grid Layout */}
         <motion.div 
           layout
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8 max-w-6xl mx-auto"
         >
           <AnimatePresence mode="popLayout">
             {filteredCerts.map((cert, index) => {
@@ -193,21 +193,21 @@ export default function Certifications() {
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="glass-card p-6 flex flex-col justify-between group hover:border-primary/40 dark:hover:border-primary/40 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative overflow-hidden"
+                  className="glass-card p-5 sm:p-6 flex flex-col justify-between group hover:border-primary/40 dark:hover:border-primary/40 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative overflow-hidden"
                 >
                   {/* Subtle Top Gradient Accent */}
                   <div className={`absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${cert.gradient}`} />
 
                   <div>
                     {/* Top Header: Icon + Issuing Organization */}
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      <div className={`w-13 h-13 rounded-2xl bg-gradient-to-tr ${cert.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-105 group-hover:rotate-2 transition-transform duration-300`}>
-                        <Icon size={24} />
+                    <div className="flex items-start justify-between gap-2.5 sm:gap-3 mb-4">
+                      <div className={`w-12 h-12 sm:w-13 sm:h-13 shrink-0 rounded-2xl bg-gradient-to-tr ${cert.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-105 group-hover:rotate-2 transition-transform duration-300`}>
+                        <Icon size={22} />
                       </div>
 
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700">
-                        <Building2 size={12} className="text-primary" />
-                        <span className="truncate max-w-[140px]">{cert.issuer}</span>
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-200 dark:border-slate-700 min-w-0">
+                        <Building2 size={12} className="text-primary shrink-0" />
+                        <span className="truncate max-w-[125px] sm:max-w-[140px]">{cert.issuer}</span>
                       </div>
                     </div>
 
@@ -316,7 +316,7 @@ export default function Certifications() {
       <AnimatePresence>
         {selectedCert && (
           <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-fade-in"
             onClick={() => setSelectedCert(null)}
           >
             <motion.div
@@ -328,29 +328,29 @@ export default function Certifications() {
               className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 max-w-2xl w-full overflow-hidden relative max-h-[90vh] flex flex-col"
             >
               {/* Modal Top Banner */}
-              <div className={`p-5 md:p-6 bg-gradient-to-r ${selectedCert.gradient} text-white relative shrink-0`}>
+              <div className={`p-4 sm:p-6 pr-12 bg-gradient-to-r ${selectedCert.gradient} text-white relative shrink-0`}>
                 <button
                   onClick={() => setSelectedCert(null)}
-                  className="absolute top-4 right-4 p-1.5 rounded-full bg-black/20 hover:bg-black/40 text-white transition-colors cursor-pointer"
+                  className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-1.5 rounded-full bg-black/20 hover:bg-black/40 text-white transition-colors cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X size={18} />
                 </button>
 
-                <div className="flex items-center gap-2 text-white/80 text-xs font-semibold uppercase tracking-wider mb-2">
-                  <ShieldCheck size={16} />
+                <div className="flex items-center gap-2 text-white/80 text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">
+                  <ShieldCheck size={15} className="shrink-0" />
                   Official Credential Preview
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-white mb-1">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-1 leading-snug">
                   {selectedCert.title}
                 </h3>
-                <p className="text-sm text-white/90 font-medium">
+                <p className="text-xs sm:text-sm text-white/90 font-medium">
                   Issued by {selectedCert.issuer} • Recipient: Khushi Kumari
                 </p>
               </div>
 
               {/* Certificate Inner Showcase Card */}
-              <div className="p-5 md:p-6 overflow-y-auto">
+              <div className="p-4 sm:p-6 overflow-y-auto">
                 {selectedCert.image ? (
                   <div className="mb-5 rounded-xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 shadow-lg relative bg-white group/full">
                     <img 
@@ -385,11 +385,11 @@ export default function Certifications() {
 
                 {/* Serial Number & Meta */}
                 <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/60 mb-4 text-xs text-slate-600 dark:text-slate-300">
-                  <div className="font-mono">
+                  <div className="font-mono break-all">
                     <span className="text-slate-400">Serial No: </span>
                     <strong className="text-primary dark:text-cyan-400">{selectedCert.credentialId}</strong>
                   </div>
-                  <div>
+                  <div className="shrink-0">
                     <span className="text-slate-400">Issued: </span>
                     <strong>{selectedCert.issueDate}</strong>
                   </div>

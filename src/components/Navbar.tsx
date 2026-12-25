@@ -64,18 +64,18 @@ export default function Navbar({ onOpenResume }: { onOpenResume?: () => void }) 
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo('#home'); }} className="text-2xl font-black tracking-tighter text-slate-900 dark:text-white">
+        <a href="#home" onClick={(e) => { e.preventDefault(); scrollTo('#home'); }} className="text-xl sm:text-2xl font-black tracking-tighter text-slate-900 dark:text-white shrink-0">
           KHUSHI<span className="text-primary">.</span>
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
           {NAV_LINKS.map((link) => (
             <a
               key={link.name}
               href={link.href}
               onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
-              className={`px-3 py-2 text-sm font-medium rounded-full transition-colors relative ${
+              className={`px-2 xl:px-3 py-2 text-[13px] xl:text-sm font-medium rounded-full transition-colors relative whitespace-nowrap ${
                 activeSection === link.name.toLowerCase()
                   ? 'text-primary'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -94,13 +94,13 @@ export default function Navbar({ onOpenResume }: { onOpenResume?: () => void }) 
           ))}
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 shrink-0">
           <ThemeToggle />
           <button
             onClick={onOpenResume}
-            className="flex items-center gap-2 px-5 py-2 bg-primary text-white text-sm font-semibold rounded-full shadow-lg shadow-primary/20 hover:bg-blue-700 transition-all hover:-translate-y-0.5 cursor-pointer"
+            className="flex items-center gap-1.5 xl:gap-2 px-4 xl:px-5 py-2 bg-primary text-white text-xs xl:text-sm font-semibold rounded-full shadow-lg shadow-primary/20 hover:bg-blue-700 transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
           >
-            <Download size={18} />
+            <Download size={16} />
             <span>Resume</span>
           </button>
         </div>

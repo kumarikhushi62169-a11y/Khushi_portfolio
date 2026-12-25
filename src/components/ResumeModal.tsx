@@ -308,30 +308,30 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 md:p-8 resume-modal-overlay"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4 md:p-8 resume-modal-overlay"
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: 20 }}
-            className="bg-white dark:bg-slate-900 w-full max-w-4xl h-full max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden resume-modal-card"
+            className="bg-white dark:bg-slate-900 w-full max-w-4xl h-full max-h-[92vh] sm:max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden resume-modal-card"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800 shrink-0 bg-slate-50 dark:bg-slate-900 resume-modal-header no-print">
-              <div className="flex items-center gap-3">
-                <h2 className="text-xl font-bold text-slate-800 dark:text-white">Resume</h2>
+            <div className="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-slate-200 dark:border-slate-800 shrink-0 bg-slate-50 dark:bg-slate-900 resume-modal-header no-print">
+              <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-white truncate">Resume</h2>
                 {downloadSuccess && (
                   <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
                     <CheckCircle size={14} /> PDF Downloaded!
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button 
                   onClick={handleDownload} 
                   disabled={isDownloading}
                   title="Download Resume as PDF"
-                  className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-medium transition-colors cursor-pointer shadow-md disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isDownloading ? (
                     <><Loader2 size={16} className="animate-spin" /> <span className="hidden sm:inline">Generating PDF...</span></>
@@ -349,25 +349,25 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                   <Printer size={16} />
                   <span className="hidden sm:inline">Print / View PDF</span>
                 </button>
-                <button onClick={onClose} className="p-2 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors cursor-pointer">
+                <button onClick={onClose} aria-label="Close resume preview" className="p-2 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition-colors cursor-pointer">
                   <X size={20} />
                 </button>
               </div>
             </div>
 
             {/* Resume Content (Scrollable Container) */}
-            <div className="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-200/50 dark:bg-slate-950 resume-scroll-container">
+            <div className="flex-1 overflow-y-auto p-2.5 sm:p-4 md:p-8 bg-slate-200/50 dark:bg-slate-950 resume-scroll-container">
               
               {/* Actual ATS Resume Paper */}
-              <div id="resume-print-area" className="max-w-[21cm] mx-auto bg-white p-8 md:p-12 shadow-sm text-black font-serif print:p-0 print:shadow-none print:w-full print:max-w-none">
+              <div id="resume-print-area" className="max-w-[21cm] mx-auto bg-white p-4 sm:p-8 md:p-12 shadow-sm text-black font-serif print:p-0 print:shadow-none print:w-full print:max-w-none">
                 
                 <div className="text-center mb-6">
-                  <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-wider mb-1 text-black">KHUSHI</h1>
-                  <h2 className="text-sm font-medium uppercase text-slate-700 mb-3 tracking-widest">FULL STACK WEB DEVELOPER</h2>
-                  <p className="text-sm mb-1">
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-wider mb-1 text-black">KHUSHI</h1>
+                  <h2 className="text-xs sm:text-sm font-medium uppercase text-slate-700 mb-3 tracking-widest">FULL STACK WEB DEVELOPER</h2>
+                  <p className="text-xs sm:text-sm mb-1 break-words">
                     Agra, Uttar Pradesh | kumarikhushi62169@gmail.com | 6398769763
                   </p>
-                  <p className="text-sm">
+                  <p className="text-xs sm:text-sm break-all">
                     <a href="https://www.linkedin.com/in/khushi-kumari-20a6b4357/" className="text-blue-600 underline">https://www.linkedin.com/in/khushi-kumari-20a6b4357/</a> | <a href="https://github.com/kumarikhushi62169-a11y" className="text-blue-600 underline">https://github.com/kumarikhushi62169-a11y</a>
                   </p>
                 </div>
@@ -382,9 +382,9 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                 <div className="mb-6">
                   <h2 className="text-lg font-bold uppercase border-b-2 border-black mb-3 text-black">Experience</h2>
                   <div className="mb-3">
-                    <div className="flex justify-between items-baseline mb-0.5">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-0.5">
                       <h3 className="font-bold text-black text-base">Full Stack Web Developer</h3>
-                      <span className="text-sm text-black font-medium">Present</span>
+                      <span className="text-sm text-black font-medium shrink-0">Present</span>
                     </div>
                     <p className="text-sm font-semibold text-black mb-1.5">Affobe</p>
                     <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
@@ -395,9 +395,9 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                   </div>
 
                   <div>
-                    <div className="flex justify-between items-baseline mb-0.5">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-0.5">
                       <h3 className="font-bold text-black text-base">Full Stack Web Development Intern</h3>
-                      <span className="text-sm text-black font-medium">Completed</span>
+                      <span className="text-sm text-black font-medium shrink-0">Completed</span>
                     </div>
                     <p className="text-sm font-semibold text-black mb-1.5">Technoster Technology Institute</p>
                     <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
@@ -410,33 +410,33 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                 <div className="mb-6">
                   <h2 className="text-lg font-bold uppercase border-b-2 border-black mb-3 text-black">Education</h2>
                   <div className="mb-2">
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5">
                       <h3 className="font-bold text-black text-base">Bachelor of Computer Applications (BCA)</h3>
-                      <span className="text-sm text-black">Expected 2027</span>
+                      <span className="text-sm text-black shrink-0">Expected 2027</span>
                     </div>
-                    <div className="flex justify-between items-baseline text-sm text-black">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 text-sm text-black">
                       <p>Dr. Bhim Rao Ambedkar University</p>
-                      <span className="text-black font-normal">Pursuing</span>
+                      <span className="text-black font-normal shrink-0">Pursuing</span>
                     </div>
                   </div>
                   <div className="mb-2">
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5">
                       <h3 className="font-bold text-black text-base">Intermediate (12th Grade)</h3>
-                      <span className="text-sm text-black">Completed 2024</span>
+                      <span className="text-sm text-black shrink-0">Completed 2024</span>
                     </div>
-                    <div className="flex justify-between items-baseline text-sm text-black">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 text-sm text-black">
                       <p>Board of Intermediate Education</p>
-                      <span className="text-black font-normal">Percentage: 75%</span>
+                      <span className="text-black font-normal shrink-0">Percentage: 75%</span>
                     </div>
                   </div>
                   <div>
-                    <div className="flex justify-between items-baseline">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5">
                       <h3 className="font-bold text-black text-base">High School (10th Grade)</h3>
-                      <span className="text-sm text-black">Completed 2022</span>
+                      <span className="text-sm text-black shrink-0">Completed 2022</span>
                     </div>
-                    <div className="flex justify-between items-baseline text-sm text-black">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 text-sm text-black">
                       <p>Board of High School</p>
-                      <span className="text-black font-normal">Percentage: 74%</span>
+                      <span className="text-black font-normal shrink-0">Percentage: 74%</span>
                     </div>
                   </div>
                 </div>
@@ -460,9 +460,9 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                   <h2 className="text-lg font-bold uppercase border-b-2 border-black mb-3 text-black">Projects</h2>
                   
                   <div className="mb-4">
-                    <div className="flex justify-between items-baseline mb-1">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-1">
                       <h3 className="font-bold text-black text-base">Employee Management System (EMS)</h3>
-                      <span className="text-sm text-black italic">React.js, Node.js, Express.js, MongoDB (Currently in Progress)</span>
+                      <span className="text-xs sm:text-sm text-black italic">React.js, Node.js, Express.js, MongoDB (Currently in Progress)</span>
                     </div>
                     <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
                       <li>Currently developing an Employee Management System (EMS) to streamline staff records, departmental workflows, and attendance.</li>
@@ -471,9 +471,9 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                   </div>
 
                   <div className="mb-4">
-                    <div className="flex justify-between items-baseline mb-1">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-1">
                       <h3 className="font-bold text-black text-base">E-Commerce Website</h3>
-                      <span className="text-sm text-black italic">React.js, Node.js, Express.js, MySQL</span>
+                      <span className="text-xs sm:text-sm text-black italic">React.js, Node.js, Express.js, MySQL</span>
                     </div>
                     <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
                       <li>Developed a full-stack e-commerce platform with product browsing, shopping cart, and secure checkout features.</li>
@@ -483,9 +483,9 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                   </div>
 
                   <div>
-                    <div className="flex justify-between items-baseline mb-1">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-1">
                       <h3 className="font-bold text-black text-base">Real-Time Chat Application</h3>
-                      <span className="text-sm text-black italic">React.js, Node.js, Socket.io, MySQL</span>
+                      <span className="text-xs sm:text-sm text-black italic">React.js, Node.js, Socket.io, MySQL</span>
                     </div>
                     <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
                       <li>Developed a full-stack real-time messaging platform with private and group chat functionalities.</li>

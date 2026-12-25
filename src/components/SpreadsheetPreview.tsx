@@ -20,10 +20,10 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
   if (type === 'before-after') {
     const rows = viewMode === 'before' ? BEFORE_CLEANING_ROWS : AFTER_CLEANING_ROWS;
     return (
-      <div className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <div className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
         {/* Toolbar Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 min-w-0">
             <FileSpreadsheet size={15} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span className="truncate">customer_leads_demo.xlsx</span>
           </div>
@@ -61,8 +61,8 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
 
         {/* Formula Bar */}
         {!compact && (
-          <div className="px-3 py-1.5 text-[11px] font-mono bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 flex items-center gap-2 overflow-x-auto whitespace-nowrap">
-            <span className="text-slate-400 font-sans font-semibold border-r border-slate-200 dark:border-slate-700 pr-2">fx</span>
+          <div className="px-3 py-1.5 text-[11px] font-mono bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 flex items-center gap-2 max-w-full sheet-scroll whitespace-nowrap">
+            <span className="text-slate-400 font-sans font-semibold border-r border-slate-200 dark:border-slate-700 pr-2 shrink-0">fx</span>
             {viewMode === 'before' ? (
               <span className="text-amber-700 dark:text-amber-400">
                 Raw import · 1 duplicate row (ID 102), inconsistent casing, extra spaces & mixed date formats
@@ -76,8 +76,8 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
         )}
 
         {/* Table */}
-        <div className="overflow-x-auto">
-          <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs'}`}>
+        <div className={`w-full max-w-full ${compact ? 'overflow-hidden' : 'sheet-scroll'}`}>
+          <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs min-w-[680px]'}`}>
             <thead>
               <tr className="bg-emerald-700 dark:bg-emerald-800 text-white font-semibold">
                 <th className="px-2.5 py-2 border-r border-emerald-600/50 w-8 text-center">#</th>
@@ -144,17 +144,20 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
 
         {/* Footer Tabs */}
         {!compact && (
-          <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 font-semibold border border-slate-200 dark:border-slate-700">
                 {viewMode === 'before' ? 'Raw_Export' : 'Cleaned_Leads'}
               </span>
               <span className="hidden sm:inline">Summary_Notes</span>
             </div>
-            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
-              {viewMode === 'after' && <Check size={12} />}
-              {viewMode === 'before' ? '5 rows · 1 duplicate' : '4 unique rows · Formatted'}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="sm:hidden text-[10px] font-medium text-primary/90">Swipe ↔</span>
+              <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium">
+                {viewMode === 'after' && <Check size={12} />}
+                {viewMode === 'before' ? '5 rows · 1 duplicate' : '4 unique rows · Formatted'}
+              </span>
+            </div>
           </div>
         )}
       </div>
@@ -164,18 +167,18 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
   if (type === 'inventory') {
     const totalQty = INVENTORY_SAMPLE_ROWS.reduce((acc, r) => acc + r.qty, 0);
     return (
-      <div className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <div className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
         <div className="flex items-center justify-between gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 min-w-0">
             <FileSpreadsheet size={15} className="text-primary shrink-0" />
             <span className="truncate">retail_inventory_sample.xlsx</span>
           </div>
-          <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+          <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide shrink-0">
             Excel Sheet
           </span>
         </div>
-        <div className="overflow-x-auto">
-          <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs'}`}>
+        <div className={`w-full max-w-full ${compact ? 'overflow-hidden' : 'sheet-scroll'}`}>
+          <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs min-w-[540px]'}`}>
             <thead>
               <tr className="bg-primary text-white font-semibold">
                 <th className="px-2.5 py-2 border-r border-white/15">SKU</th>
@@ -243,24 +246,30 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
             </tbody>
           </table>
         </div>
+        {!compact && (
+          <div className="sm:hidden px-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[10px] font-medium text-slate-500 dark:text-slate-400">
+            <span>Sheet: Inventory</span>
+            <span className="text-primary">Swipe table ↔</span>
+          </div>
+        )}
       </div>
     );
   }
 
   if (type === 'sales-tracker') {
     return (
-      <div className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+      <div className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
         <div className="flex items-center justify-between gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 min-w-0">
             <FileSpreadsheet size={15} className="text-sky-600 dark:text-sky-400 shrink-0" />
             <span className="truncate">Q1_Sales_Tracker · Google Sheets</span>
           </div>
-          <span className="text-[10px] font-medium text-sky-700 dark:text-sky-400 uppercase tracking-wide">
+          <span className="text-[10px] font-medium text-sky-700 dark:text-sky-400 uppercase tracking-wide shrink-0">
             Organized
           </span>
         </div>
-        <div className="overflow-x-auto">
-          <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs'}`}>
+        <div className={`w-full max-w-full ${compact ? 'overflow-hidden' : 'sheet-scroll'}`}>
+          <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs min-w-[540px]'}`}>
             <thead>
               <tr className="bg-slate-800 dark:bg-slate-700 text-white font-semibold">
                 <th className="px-2.5 py-2 border-r border-white/10">Order ID</th>
@@ -310,24 +319,30 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
             </tbody>
           </table>
         </div>
+        {!compact && (
+          <div className="sm:hidden px-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[10px] font-medium text-slate-500 dark:text-slate-400">
+            <span>Sheet: Q1_Sales</span>
+            <span className="text-primary">Swipe table ↔</span>
+          </div>
+        )}
       </div>
     );
   }
 
   // pdf-extract
   return (
-    <div className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+    <div className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
       <div className="flex items-center justify-between gap-2 px-3 py-2 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 min-w-0">
           <FileText size={14} className="text-rose-500 shrink-0" />
-          <span>Invoice.pdf</span>
-          <ArrowRight size={12} className="text-slate-400" />
+          <span className="shrink-0">Invoice.pdf</span>
+          <ArrowRight size={12} className="text-slate-400 shrink-0" />
           <FileSpreadsheet size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span className="truncate">Invoice_Table.xlsx</span>
         </div>
       </div>
-      <div className="overflow-x-auto">
-        <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs'}`}>
+      <div className={`w-full max-w-full ${compact ? 'overflow-hidden' : 'sheet-scroll'}`}>
+        <table className={`w-full text-left border-collapse ${compact ? 'text-[10px]' : 'text-xs min-w-[500px]'}`}>
           <thead>
             <tr className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold border-b border-slate-200 dark:border-slate-700">
               <th className="px-2.5 py-2 border-r border-slate-200 dark:border-slate-700">#</th>
@@ -371,6 +386,12 @@ export default function SpreadsheetPreview({ type, compact = false }: Spreadshee
           </tbody>
         </table>
       </div>
+      {!compact && (
+        <div className="sm:hidden px-3 py-1.5 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-[10px] font-medium text-slate-500 dark:text-slate-400">
+          <span>Sheet: Invoice_Table</span>
+          <span className="text-primary">Swipe table ↔</span>
+        </div>
+      )}
     </div>
   );
 }

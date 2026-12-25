@@ -65,34 +65,34 @@ export default function Skills() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden" ref={ref}>
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full mix-blend-multiply filter blur-3xl opacity-50 dark:bg-primary/5"></div>
+    <section id="skills" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden" ref={ref}>
+      <div className="absolute top-0 right-1/4 w-72 h-72 sm:w-96 sm:h-96 bg-primary/5 rounded-full mix-blend-multiply filter blur-3xl opacity-50 dark:bg-primary/5 pointer-events-none"></div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 sm:mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Technical Skills</h2>
           <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-5 sm:gap-8">
           {skillCategories.map((category, catIndex) => (
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.6, delay: catIndex * 0.1 }}
-              className="glass-card p-8 group hover:border-primary/50 transition-colors duration-300"
+              className="glass-card p-5 sm:p-8 group hover:border-primary/50 transition-colors duration-300"
             >
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center before:content-[''] before:w-3 before:h-3 before:bg-primary before:rounded-full before:mr-3">
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 flex items-center before:content-[''] before:w-2.5 before:h-2.5 sm:before:w-3 sm:before:h-3 before:bg-primary before:rounded-full before:mr-3 before:shrink-0">
                 {category.title}
               </h3>
               
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {category.skills.map((skill, index) => (
                   <div key={skill.name}>
-                    <div className="flex justify-between mb-2">
-                      <span className="font-medium text-slate-700 dark:text-slate-300">{skill.name}</span>
-                      <span className="text-sm font-semibold text-primary">{skill.level}%</span>
+                    <div className="flex justify-between gap-2 mb-1.5 sm:mb-2">
+                      <span className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">{skill.name}</span>
+                      <span className="text-xs sm:text-sm font-semibold text-primary tabular-nums shrink-0">{skill.level}%</span>
                     </div>
                     <div className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
                       <motion.div

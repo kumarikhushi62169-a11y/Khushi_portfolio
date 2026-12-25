@@ -33,13 +33,13 @@ export function FloatingWhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp +91 6398769763"
       title="Chat on WhatsApp (6398769763)"
-      className="fixed bottom-6 right-6 z-50 group flex items-center gap-2.5"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 group flex items-center gap-2.5"
     >
       <span className="hidden sm:inline-block px-3.5 py-2 rounded-full bg-white dark:bg-slate-900 text-slate-800 dark:text-white text-xs font-semibold shadow-lg border border-slate-200 dark:border-slate-700 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none whitespace-nowrap">
         Chat on WhatsApp
       </span>
-      <span className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-xl shadow-[#25D366]/40 hover:shadow-[#25D366]/60 hover:scale-110 active:scale-95 transition-all duration-300">
-        <WhatsAppIcon size={28} />
+      <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-xl shadow-[#25D366]/40 hover:shadow-[#25D366]/60 hover:scale-110 active:scale-95 transition-all duration-300">
+        <WhatsAppIcon size={24} className="sm:w-7 sm:h-7" />
       </span>
     </a>
   );

@@ -124,64 +124,64 @@ export default function Contact({ selectedService }: ContactProps) {
   };
 
   return (
-    <section id="contact" className="py-24 relative" ref={ref}>
+    <section id="contact" className="py-16 sm:py-20 lg:py-24 relative" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Get In Touch</h2>
+        <div className="text-center mb-10 sm:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Get In Touch</h2>
           <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full"></div>
-          <p className="mt-6 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400">
+          <p className="mt-5 sm:mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400">
             Have a project in mind or looking for a developer? Feel free to reach out. I'm currently available for new opportunities.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-2 space-y-8"
+            className="lg:col-span-2 space-y-6 sm:space-y-8 min-w-0"
           >
-            <div className="glass-card p-8 space-y-8">
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Contact Information</h3>
+            <div className="glass-card p-5 sm:p-8 space-y-6 sm:space-y-8">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Contact Information</h3>
               
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <Mail size={24} />
+              <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Mail size={20} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Email</h4>
+                <div className="min-w-0">
+                  <h4 className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Email</h4>
                   <a 
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=kumarikhushi62169@gmail.com" 
                     target="_blank" 
                     rel="noopener noreferrer" 
                     title="Send email to kumarikhushi62169@gmail.com"
-                    className="text-lg font-medium text-slate-900 dark:text-white hover:text-primary transition-colors"
+                    className="text-sm sm:text-base lg:text-lg font-medium text-slate-900 dark:text-white hover:text-primary transition-colors break-all"
                   >
                     kumarikhushi62169@gmail.com
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <Phone size={24} />
+              <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Phone size={20} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Phone</h4>
-                  <a href="tel:+916398769763" className="text-lg font-medium text-slate-900 dark:text-white hover:text-primary transition-colors">
+                <div className="min-w-0">
+                  <h4 className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Phone</h4>
+                  <a href="tel:+916398769763" className="text-base sm:text-lg font-medium text-slate-900 dark:text-white hover:text-primary transition-colors">
                     6398769763
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <MapPin size={24} />
+              <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <MapPin size={20} className="sm:w-6 sm:h-6" />
                 </div>
-                <div>
-                  <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Location</h4>
-                  <p className="text-lg font-medium text-slate-900 dark:text-white mb-6">
+                <div className="min-w-0">
+                  <h4 className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Location</h4>
+                  <p className="text-base sm:text-lg font-medium text-slate-900 dark:text-white">
                     Agra, Uttar Pradesh
                   </p>
                 </div>
@@ -204,7 +204,7 @@ export default function Contact({ selectedService }: ContactProps) {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="https://github.com/kumarikhushi62169-a11y"
                 target="_blank"
@@ -251,17 +251,17 @@ export default function Contact({ selectedService }: ContactProps) {
             initial={{ opacity: 0, x: 50 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-3"
+            className="lg:col-span-3 min-w-0"
           >
-            <form onSubmit={handleSubmit} noValidate className="glass-card p-8 md:p-10 relative overflow-hidden">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Send Me a Message</h3>
+            <form onSubmit={handleSubmit} noValidate className="glass-card p-5 sm:p-8 md:p-10 relative overflow-hidden">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5 sm:mb-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Send Me a Message</h3>
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   <span className="text-rose-500 font-bold">*</span> Mobile Number is required
                 </span>
               </div>
               
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
                 <div className="space-y-1.5">
                   <label htmlFor="name" className="text-sm font-medium text-slate-700 dark:text-slate-300">
                     Your Name
@@ -293,7 +293,7 @@ export default function Contact({ selectedService }: ContactProps) {
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
                 <div className="space-y-1.5">
                   <label htmlFor="phone" className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
                     <span>Phone Number <span className="text-rose-500">*</span></span>
@@ -339,7 +339,7 @@ export default function Contact({ selectedService }: ContactProps) {
                 </div>
               </div>
 
-              <div className="space-y-1.5 mb-6">
+              <div className="space-y-1.5 mb-5 sm:mb-6">
                 <label htmlFor="service" className="text-sm font-medium text-slate-700 dark:text-slate-300">
                   Service Selection
                 </label>
@@ -359,7 +359,7 @@ export default function Contact({ selectedService }: ContactProps) {
                 </select>
               </div>
 
-              <div className="space-y-1.5 mb-8">
+              <div className="space-y-1.5 mb-6 sm:mb-8">
                 <label htmlFor="message" className="text-sm font-medium text-slate-700 dark:text-slate-300">
                   Message
                 </label>
@@ -416,13 +416,13 @@ export default function Contact({ selectedService }: ContactProps) {
               exit={{ opacity: 0, scale: 0.92, y: 12 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-8 text-center"
+              className="relative w-full max-w-md rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8 text-center"
             >
               <button
                 type="button"
                 onClick={() => setShowSuccessModal(false)}
                 aria-label="Close popup"
-                className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -431,12 +431,12 @@ export default function Contact({ selectedService }: ContactProps) {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 360, damping: 20, delay: 0.08 }}
-                className="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-5 border-4 border-emerald-50 dark:border-emerald-900/40 shadow-md"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-4 sm:mb-5 border-4 border-emerald-50 dark:border-emerald-900/40 shadow-md"
               >
-                <CheckCircle size={40} />
+                <CheckCircle size={32} className="sm:w-10 sm:h-10" />
               </motion.div>
 
-              <h4 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+              <h4 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">
                 Submitted Successfully!
               </h4>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">

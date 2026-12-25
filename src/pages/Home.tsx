@@ -41,10 +41,10 @@ export default function Home() {
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
 
       {!isLoading && (
-        <div className="min-h-screen flex flex-col bg-light dark:bg-dark relative overflow-hidden">
+        <div className="min-h-screen w-full flex flex-col bg-light dark:bg-dark relative overflow-x-clip">
           {/* Global Background Orbs */}
-          <div className="fixed top-[-100px] left-[-100px] w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
-          <div className="fixed bottom-[-50px] right-[10%] w-80 h-80 bg-secondary/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+          <div className="fixed top-[-100px] left-[-100px] w-72 h-72 sm:w-96 sm:h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none z-0"></div>
+          <div className="fixed bottom-[-50px] right-[10%] w-64 h-64 sm:w-80 sm:h-80 bg-secondary/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
           
           <ScrollProgress />
           <Navbar onOpenResume={() => setIsResumeOpen(true)} />

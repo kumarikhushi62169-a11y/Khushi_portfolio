@@ -261,20 +261,20 @@ export default function Projects({ onHireService }: ProjectsProps) {
   };
 
   return (
-    <section id="projects" className="py-24 bg-transparent">
+    <section id="projects" className="py-16 sm:py-20 lg:py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">My Projects</h2>
-          <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mb-8"></div>
+        <div className="text-center mb-8 sm:mb-10">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">My Projects</h2>
+          <div className="w-20 h-1.5 bg-gradient-to-r from-primary to-accent mx-auto rounded-full mb-6 sm:mb-8"></div>
           
           {/* Filter Buttons */}
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
             {categories.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                className={`px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   activeCategory === category
                     ? 'bg-primary text-white shadow-lg shadow-primary/30 scale-105'
                     : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-primary dark:hover:text-primary shadow-sm border border-slate-200 dark:border-slate-700'
@@ -288,7 +288,7 @@ export default function Projects({ onHireService }: ProjectsProps) {
 
         <motion.div 
           layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
@@ -299,15 +299,15 @@ export default function Projects({ onHireService }: ProjectsProps) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.4 }}
-                className="glass-card group overflow-hidden flex flex-col h-full"
+                className="glass-card group overflow-hidden flex flex-col h-full min-w-0 max-w-full"
               >
                 {project.previewType ? (
                   <button
                     type="button"
                     onClick={() => setPreviewItem(project)}
-                    className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-900 p-3 flex items-center justify-center text-left w-full cursor-pointer"
+                    className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-900 p-3 flex items-center justify-center text-left w-full min-w-0 cursor-pointer"
                   >
-                    <div className="w-full pointer-events-none scale-[0.98] origin-center">
+                    <div className="w-full min-w-0 pointer-events-none scale-[0.98] origin-center">
                       <SpreadsheetPreview type={project.previewType} compact />
                     </div>
                     <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-emerald-700/90 text-white text-[10px] font-semibold uppercase tracking-wide shadow-sm">
@@ -332,8 +332,8 @@ export default function Projects({ onHireService }: ProjectsProps) {
                   </div>
                 )}
                 
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-slate-600 dark:text-slate-400 mb-4 text-sm flex-1">
@@ -395,21 +395,21 @@ export default function Projects({ onHireService }: ProjectsProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setPreviewItem(null)}
-            className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200 dark:border-slate-700"
+              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-700"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
-                <div>
+              <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                <div className="min-w-0">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
                     {previewItem.sampleLabel ? `${previewItem.sampleLabel} · ` : ''}{previewItem.category}
                   </span>
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
                     {previewItem.title}
                   </h4>
                 </div>
@@ -417,12 +417,12 @@ export default function Projects({ onHireService }: ProjectsProps) {
                   type="button"
                   onClick={() => setPreviewItem(null)}
                   aria-label="Close preview"
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
                 >
                   <X size={18} />
                 </button>
               </div>
-              <div className="p-5 bg-slate-50 dark:bg-slate-950 max-h-[65vh] overflow-y-auto">
+              <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950 overflow-y-auto flex-1 min-h-0">
                 {previewItem.previewType ? (
                   <SpreadsheetPreview type={previewItem.previewType} />
                 ) : (
@@ -434,8 +434,8 @@ export default function Projects({ onHireService }: ProjectsProps) {
                   />
                 )}
               </div>
-              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
-                <p className="text-sm text-slate-600 dark:text-slate-300">
+              <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 shrink-0">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   {previewItem.description}
                 </p>
                 <button
@@ -445,7 +445,7 @@ export default function Projects({ onHireService }: ProjectsProps) {
                     setPreviewItem(null);
                     handleHire(targetCategory);
                   }}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0"
                 >
                   Hire Me <ArrowRight size={15} />
                 </button>
