@@ -15,6 +15,7 @@ import Testimonials from '../components/Testimonials';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import ResumeModal from '../components/ResumeModal';
+import { FloatingWhatsAppButton } from '../components/WhatsAppIcon';
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -62,6 +63,7 @@ export default function Home() {
           </main>
           
           <Footer />
+          <FloatingWhatsAppButton />
         </div>
       )}
     </>

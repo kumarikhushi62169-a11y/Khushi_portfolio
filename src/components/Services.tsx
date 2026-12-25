@@ -325,12 +325,9 @@ export default function Services({ onHireService }: ServicesProps) {
                         />
                         <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-colors flex items-center justify-center">
                           <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-slate-900 text-xs font-semibold shadow-lg">
-                            <Eye size={14} /> Preview Sample
+                            <Eye size={14} /> Preview
                           </span>
                         </div>
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-semibold uppercase tracking-wide">
-                          Sample Work
-                        </span>
                       </button>
 
                       <div className="p-5 flex-1 flex flex-col">
@@ -455,7 +452,7 @@ export default function Services({ onHireService }: ServicesProps) {
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-primary mb-1">
-                          Sample Work · {demo.rowsLabel}
+                          {demo.rowsLabel}
                         </p>
                         <h5 className="text-base font-bold text-slate-900 dark:text-white">
                           {demo.title}
@@ -514,7 +511,7 @@ export default function Services({ onHireService }: ServicesProps) {
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                    Sample Work · {previewSample.filterCategory}
+                    {previewSample.filterCategory}
                   </span>
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white">
                     {previewSample.title}

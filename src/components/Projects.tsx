@@ -227,7 +227,7 @@ const allGalleryItems: GalleryItem[] = [
     tech: g.deliverables,
     category: 'Graphic Design' as const,
     isSample: true,
-    sampleLabel: 'Sample Work',
+    sampleLabel: '',
   })),
   ...DATA_ENTRY_SAMPLES.map((d) => ({
     title: d.title,
@@ -236,7 +236,7 @@ const allGalleryItems: GalleryItem[] = [
     tech: d.tools,
     category: 'Data Entry' as const,
     isSample: true,
-    sampleLabel: 'Sample Work · Fictional Data',
+    sampleLabel: 'Fictional Data',
   })),
 ];
 
@@ -311,7 +311,7 @@ export default function Projects({ onHireService }: ProjectsProps) {
                       <SpreadsheetPreview type={project.previewType} compact />
                     </div>
                     <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-emerald-700/90 text-white text-[10px] font-semibold uppercase tracking-wide shadow-sm">
-                      {project.sampleLabel || 'Sample Work'}
+                      Fictional Data
                     </span>
                     <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors z-10 flex items-center justify-center">
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-semibold shadow-md">
@@ -329,11 +329,6 @@ export default function Projects({ onHireService }: ProjectsProps) {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       loading="lazy"
                     />
-                    {project.isSample && (
-                      <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-semibold uppercase tracking-wide">
-                        {project.sampleLabel || 'Sample Work'}
-                      </span>
-                    )}
                   </div>
                 )}
                 
@@ -412,7 +407,7 @@ export default function Projects({ onHireService }: ProjectsProps) {
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
-                    {previewItem.sampleLabel || 'Sample Work'} · {previewItem.category}
+                    {previewItem.sampleLabel ? `${previewItem.sampleLabel} · ` : ''}{previewItem.category}
                   </span>
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white">
                     {previewItem.title}

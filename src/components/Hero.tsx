@@ -4,6 +4,7 @@ import { Download, ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
 import avatarImg from '../assets/images/female_developer_avatar_1785307560850.jpg';
+import { WhatsAppIcon, WHATSAPP_URL } from './WhatsAppIcon';
 
 interface HeroProps {
   onOpenResume?: () => void;
@@ -119,6 +120,16 @@ export default function Hero({ onOpenResume }: HeroProps) {
                 className="w-12 h-12 rounded-full bg-[#EA4335] hover:bg-[#c5221f] text-white flex items-center justify-center shadow-lg hover:shadow-[#EA4335]/40 hover:-translate-y-1 hover:scale-110 transition-all duration-300"
               >
                 <Mail size={22} />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 6398769763"
+                title="Chat on WhatsApp (6398769763)"
+                className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-lg hover:shadow-[#25D366]/40 hover:-translate-y-1 hover:scale-110 transition-all duration-300"
+              >
+                <WhatsAppIcon size={24} />
               </a>
             </div>
           </div>

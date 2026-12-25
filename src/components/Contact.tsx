@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'motion/react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin, CheckCircle, AlertCircle, ExternalLink, X } from 'lucide-react';
+import { WhatsAppIcon, WHATSAPP_NUMBER, WHATSAPP_URL } from './WhatsAppIcon';
 
 const SERVICE_OPTIONS = [
   'Full Stack Development',
@@ -17,15 +18,15 @@ interface ContactProps {
 
 export default function Contact({ selectedService }: ContactProps) {
   const ref = useRef(null);
+  const phoneInputRef = useRef<HTMLInputElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [validationAlert, setValidationAlert] = useState<string | null>(null);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [submittedSummary, setSubmittedSummary] = useState<Array<{ label: string; value: string }>>([]);
+  const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState(WHATSAPP_URL);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showToast, setShowToast] = useState(false);
-  const [toastMessage, setToastMessage] = useState({ title: 'Message Sent!', desc: 'Your message has been sent to kumarikhushi62169@gmail.com.' });
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   useEffect(() => {
     if (selectedService && SERVICE_OPTIONS.includes(selectedService)) {
@@ -40,125 +41,85 @@ export default function Contact({ selectedService }: ContactProps) {
     }
   }, [selectedService]);
 
-  const validate = () => {
-    const newErrors: Record<string, string> = {};
-    const missing: string[] = [];
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'Your Name is required (Aapka naam bharna zaroori hai)';
-      missing.push('Your Name');
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = 'Your Email is required (Email bharna zaroori hai)';
-      missing.push('Email');
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      newErrors.email = 'Please enter a valid email address (Sahi email format likhein)';
-      missing.push('Valid Email');
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone Number is required (Phone number bharna zaroori hai)';
-      missing.push('Phone Number');
-    } else if (formData.phone.replace(/\D/g, '').length < 10) {
-      newErrors.phone = 'Please enter a valid 10-digit phone number (Kam se kam 10 anko ka number likhein)';
-      missing.push('Valid 10-digit Phone Number');
-    }
-
-    if (!formData.subject.trim()) {
-      newErrors.subject = 'Subject is required (Subject bharna zaroori hai)';
-      missing.push('Subject');
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = 'Message is required (Message likhna zaroori hai)';
-      missing.push('Message');
-    }
-
-    return { isValid: Object.keys(newErrors).length === 0, newErrors, missing };
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitError(null);
 
-    const { isValid, newErrors, missing } = validate();
-    if (!isValid) {
-      setErrors(newErrors);
-      setValidationAlert(`Aapne ye zaroori field nahi bhara hai: ${missing.join(', ')}. Kripya sabhi fields dhyan se bharein.`);
+    const phoneValue = formData.phone.trim();
+    const digitsOnly = phoneValue.replace(/\D/g, '');
+    if (!phoneValue) {
+      setPhoneError('Mobile number bharna zaroori hai (Please enter your mobile number).');
+      phoneInputRef.current?.focus();
+      return;
+    }
+    if (digitsOnly.length < 10) {
+      setPhoneError('Kripya kam se kam 10 digit ka sahi mobile number bharein.');
+      phoneInputRef.current?.focus();
       return;
     }
 
-    setErrors({});
-    setValidationAlert(null);
+    setPhoneError(null);
     setIsSubmitting(true);
-    
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/kumarikhushi62169@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          service: formData.service || 'General Inquiry',
-          subject: formData.subject,
-          message: formData.message,
-          _subject: `Portfolio Message from ${formData.name} (${formData.phone}): ${formData.subject}`,
-          _replyto: formData.email,
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      });
 
-      const data = await response.json();
+    const summaryEntries = [
+      { label: 'Phone', value: phoneValue },
+      { label: 'Name', value: formData.name.trim() },
+      { label: 'Email', value: formData.email.trim() },
+      { label: 'Service', value: formData.service.trim() },
+      { label: 'Subject', value: formData.subject.trim() },
+      { label: 'Message', value: formData.message.trim() },
+    ].filter((item) => item.value.length > 0);
 
-      if (response.ok || data.success === 'true' || data.success === true) {
-        setToastMessage({
-          title: 'Message Sent!',
-          desc: 'Your message and phone number have been delivered directly to kumarikhushi62169@gmail.com.'
-        });
-        setShowToast(true);
-        setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
-        setTimeout(() => setShowToast(false), 4500);
-      } else if (data.message && data.message.includes('Activation')) {
-        setToastMessage({
-          title: 'Message Recorded!',
-          desc: "FormSubmit sent an 'Activate Form' confirmation email to kumarikhushi62169@gmail.com. Please click it once in your Gmail to activate direct forwarding."
-        });
-        setShowToast(true);
-        setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
-        setTimeout(() => setShowToast(false), 6000);
-      } else {
-        throw new Error(data.message || 'Submission failed');
-      }
-    } catch (err: any) {
-      console.warn('FormSubmit AJAX failed, falling back to Gmail direct link:', err);
-      setSubmitError('Unable to send automatically via background server. You can send directly using Gmail below:');
-    } finally {
-      setIsSubmitting(false);
-    }
+    const formattedWhatsApp = [
+      '*New Portfolio Inquiry*',
+      '',
+      ...summaryEntries.map((item) => `*${item.label}:* ${item.value}`),
+    ].join('\n');
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedWhatsApp)}`;
+    setLastWhatsAppUrl(whatsappUrl);
+
+    // Silent background backup
+    fetch('https://formsubmit.co/ajax/kumarikhushi62169@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({
+        phone: phoneValue,
+        ...(formData.name.trim() && { name: formData.name.trim() }),
+        ...(formData.email.trim() && { email: formData.email.trim() }),
+        ...(formData.service.trim() && { service: formData.service.trim() }),
+        ...(formData.subject.trim() && { subject: formData.subject.trim() }),
+        ...(formData.message.trim() && { message: formData.message.trim() }),
+        _subject: `New Portfolio Inquiry (${phoneValue})`,
+        _template: 'table',
+        _captcha: 'false',
+      }),
+    }).catch(() => {
+      // Non-blocking background backup
+    });
+
+    // Open WhatsApp with pre-filled details (anchor click avoids window.open)
+    const link = document.createElement('a');
+    link.href = whatsappUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setSubmittedSummary(summaryEntries);
+    setShowSuccessModal(true);
+    setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
+    setIsSubmitting(false);
   };
-
-  const directGmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=kumarikhushi62169@gmail.com&su=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.service || 'General Inquiry'}\n\nMessage:\n${formData.message}`
-  )}`;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors(prev => {
-        const next = { ...prev };
-        delete next[name];
-        return next;
-      });
-      if (Object.keys(errors).length <= 1) {
-        setValidationAlert(null);
-      }
+    if (name === 'phone' && phoneError) {
+      setPhoneError(null);
     }
   };
 
@@ -272,6 +233,16 @@ export default function Contact({ selectedService }: ContactProps) {
               >
                 <Mail size={24} />
               </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 6398769763"
+                title="Chat on WhatsApp (6398769763)"
+                className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center hover:-translate-y-1 hover:scale-110 transition-all shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50"
+              >
+                <WhatsAppIcon size={24} />
+              </a>
             </div>
           </motion.div>
 
@@ -286,25 +257,14 @@ export default function Contact({ selectedService }: ContactProps) {
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-6">
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Send Me a Message</h3>
                 <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  <span className="text-rose-500 font-bold">*</span> All fields are required (Sabhi zaroori hain)
+                  <span className="text-rose-500 font-bold">*</span> Mobile Number is required
                 </span>
               </div>
-
-              {validationAlert && (
-                <div className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 text-sm flex items-start gap-3 animate-shake">
-                  <AlertCircle size={20} className="text-rose-600 shrink-0 mt-0.5" />
-                  <div className="flex-1">
-                    <p className="font-semibold mb-0.5">Form अधूरा है (Fields Missing)</p>
-                    <p className="text-xs text-rose-800 dark:text-rose-300 leading-relaxed">{validationAlert}</p>
-                  </div>
-                </div>
-              )}
               
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div className="space-y-1.5">
-                  <label htmlFor="name" className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                    <span>Your Name <span className="text-rose-500">*</span></span>
-                    {errors.name && <span className="text-xs text-rose-500 font-medium">Required</span>}
+                  <label htmlFor="name" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Your Name
                   </label>
                   <input
                     type="text"
@@ -312,20 +272,14 @@ export default function Contact({ selectedService }: ContactProps) {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all text-slate-900 dark:text-white focus:outline-none ${
-                      errors.name 
-                        ? 'border-rose-400 focus:ring-2 focus:ring-rose-500/50 bg-rose-50/10' 
-                        : 'border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50'
-                    }`}
+                    className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50 transition-all text-slate-900 dark:text-white focus:outline-none"
                     placeholder="John Doe"
                   />
-                  {errors.name && <p className="text-xs text-rose-500 font-medium">{errors.name}</p>}
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                    <span>Your Email <span className="text-rose-500">*</span></span>
-                    {errors.email && <span className="text-xs text-rose-500 font-medium">Required</span>}
+                  <label htmlFor="email" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Your Email
                   </label>
                   <input
                     type="email"
@@ -333,14 +287,9 @@ export default function Contact({ selectedService }: ContactProps) {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all text-slate-900 dark:text-white focus:outline-none ${
-                      errors.email 
-                        ? 'border-rose-400 focus:ring-2 focus:ring-rose-500/50 bg-rose-50/10' 
-                        : 'border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50'
-                    }`}
+                    className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50 transition-all text-slate-900 dark:text-white focus:outline-none"
                     placeholder="john@example.com"
                   />
-                  {errors.email && <p className="text-xs text-rose-500 font-medium">{errors.email}</p>}
                 </div>
               </div>
 
@@ -348,28 +297,35 @@ export default function Contact({ selectedService }: ContactProps) {
                 <div className="space-y-1.5">
                   <label htmlFor="phone" className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
                     <span>Phone Number <span className="text-rose-500">*</span></span>
-                    {errors.phone && <span className="text-xs text-rose-500 font-medium">Required</span>}
+                    {phoneError && <span className="text-xs text-rose-500 font-semibold">Required</span>}
                   </label>
                   <input
+                    ref={phoneInputRef}
                     type="tel"
                     id="phone"
                     name="phone"
+                    required
                     value={formData.phone}
                     onChange={handleChange}
+                    aria-invalid={Boolean(phoneError)}
                     className={`w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all text-slate-900 dark:text-white focus:outline-none ${
-                      errors.phone 
-                        ? 'border-rose-400 focus:ring-2 focus:ring-rose-500/50 bg-rose-50/10' 
+                      phoneError
+                        ? 'border-rose-400 focus:ring-2 focus:ring-rose-500/50 bg-rose-50/20 dark:bg-rose-950/20'
                         : 'border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50'
                     }`}
                     placeholder="+91 9876543210"
                   />
-                  {errors.phone && <p className="text-xs text-rose-500 font-medium">{errors.phone}</p>}
+                  {phoneError && (
+                    <p role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium flex items-center gap-1.5 pt-0.5">
+                      <AlertCircle size={13} className="shrink-0" />
+                      <span>{phoneError}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="subject" className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                    <span>Subject <span className="text-rose-500">*</span></span>
-                    {errors.subject && <span className="text-xs text-rose-500 font-medium">Required</span>}
+                  <label htmlFor="subject" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                    Subject
                   </label>
                   <input
                     type="text"
@@ -377,14 +333,9 @@ export default function Contact({ selectedService }: ContactProps) {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
-                    className={`w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all text-slate-900 dark:text-white focus:outline-none ${
-                      errors.subject 
-                        ? 'border-rose-400 focus:ring-2 focus:ring-rose-500/50 bg-rose-50/10' 
-                        : 'border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50'
-                    }`}
+                    className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50 transition-all text-slate-900 dark:text-white focus:outline-none"
                     placeholder="Project Inquiry"
                   />
-                  {errors.subject && <p className="text-xs text-rose-500 font-medium">{errors.subject}</p>}
                 </div>
               </div>
 
@@ -399,7 +350,7 @@ export default function Contact({ selectedService }: ContactProps) {
                   onChange={handleChange}
                   className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-white focus:outline-none transition-all cursor-pointer"
                 >
-                  <option value="">Select a Service (Optional)</option>
+                  <option value="">Select a Service</option>
                   {SERVICE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -409,9 +360,8 @@ export default function Contact({ selectedService }: ContactProps) {
               </div>
 
               <div className="space-y-1.5 mb-8">
-                <label htmlFor="message" className="text-sm font-medium text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                  <span>Message <span className="text-rose-500">*</span></span>
-                  {errors.message && <span className="text-xs text-rose-500 font-medium">Required</span>}
+                <label htmlFor="message" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Message
                 </label>
                 <textarea
                   id="message"
@@ -419,90 +369,116 @@ export default function Contact({ selectedService }: ContactProps) {
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
-                  className={`w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border transition-all text-slate-900 dark:text-white focus:outline-none resize-none ${
-                    errors.message 
-                      ? 'border-rose-400 focus:ring-2 focus:ring-rose-500/50 bg-rose-50/10' 
-                      : 'border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50'
-                  }`}
+                  className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50 transition-all text-slate-900 dark:text-white focus:outline-none resize-none"
                   placeholder="Hello Khushi, I'd like to talk about..."
                 />
-                {errors.message && <p className="text-xs text-rose-500 font-medium">{errors.message}</p>}
               </div>
-
-              <input type="hidden" name="_captcha" value="false" />
-              <input type="hidden" name="_template" value="table" />
-              <input type="hidden" name="_subject" value={`New Portfolio Message from ${formData.name || 'Visitor'}`} />
-
-              {submitError && (
-                <div className="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
-                    <AlertCircle size={18} className="text-amber-600 shrink-0" />
-                    <span>{submitError}</span>
-                  </div>
-                  <a
-                    href={directGmailUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold shrink-0 transition-colors"
-                  >
-                    Open in Gmail <ExternalLink size={14} />
-                  </a>
-                </div>
-              )}
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white rounded-2xl font-medium shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all hover:-translate-y-1 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white rounded-2xl font-semibold shadow-lg shadow-[#25D366]/30 hover:shadow-[#25D366]/50 transition-all hover:-translate-y-1 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none cursor-pointer"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Sending to Gmail...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send size={18} /> Send Message
-                    </>
-                  )}
+                  <span>{isSubmitting ? 'Submitting...' : 'Submit'}</span>
                 </button>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <Mail size={14} className="text-primary shrink-0" /> Delivered to <span className="font-semibold text-slate-700 dark:text-slate-300">kumarikhushi62169@gmail.com</span>
+                  <WhatsAppIcon size={15} className="text-[#25D366] shrink-0" /> Delivered to{' '}
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-slate-700 dark:text-slate-300 hover:text-[#25D366] transition-colors"
+                  >
+                    +91 6398769763
+                  </a>
                 </p>
               </div>
-
-              {/* Success Toast Overlay */}
-              <AnimatePresence>
-                {showToast && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    className="absolute inset-0 z-10 flex items-center justify-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl p-6 text-center"
-                  >
-                    <div className="max-w-md">
-                      <div className="w-16 h-16 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-200 dark:border-emerald-800">
-                        <CheckCircle size={32} />
-                      </div>
-                      <h4 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{toastMessage.title}</h4>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">{toastMessage.desc}</p>
-                      <button
-                        type="button"
-                        onClick={() => setShowToast(false)}
-                        className="px-5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
-                      >
-                        Close
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </form>
           </motion.div>
         </div>
       </div>
+
+      {/* Form Submitted Success Popup Modal */}
+      <AnimatePresence>
+        {showSuccessModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowSuccessModal(false)}
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 12 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-8 text-center"
+            >
+              <button
+                type="button"
+                onClick={() => setShowSuccessModal(false)}
+                aria-label="Close popup"
+                className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 20, delay: 0.08 }}
+                className="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-5 border-4 border-emerald-50 dark:border-emerald-900/40 shadow-md"
+              >
+                <CheckCircle size={40} />
+              </motion.div>
+
+              <h4 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                Submitted Successfully!
+              </h4>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                Thank you for reaching out. Your form has been submitted successfully and I will get back to you soon.
+              </p>
+
+              {submittedSummary.length > 0 && (
+                <div className="mb-6 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 text-left space-y-2 max-h-44 overflow-y-auto">
+                  {submittedSummary.map((item) => (
+                    <div key={item.label} className="text-xs flex items-start gap-2">
+                      <span className="font-semibold text-slate-500 dark:text-slate-400 min-w-[64px] shrink-0">
+                        {item.label}:
+                      </span>
+                      <span className="text-slate-800 dark:text-slate-100 break-words">
+                        {item.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={lastWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm shadow-lg shadow-[#25D366]/25 transition-all"
+                >
+                  <WhatsAppIcon size={16} /> Open WhatsApp <ExternalLink size={14} />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowSuccessModal(false)}
+                  className="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors cursor-pointer"
+                >
+                  Done
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

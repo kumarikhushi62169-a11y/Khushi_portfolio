@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { WhatsAppIcon, WHATSAPP_URL } from './WhatsAppIcon';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -50,6 +51,16 @@ export default function Footer() {
                 className="w-10 h-10 rounded-full bg-[#EA4335] hover:bg-[#c5221f] text-white flex items-center justify-center shadow-md hover:shadow-[#EA4335]/40 hover:-translate-y-1 hover:scale-110 transition-all duration-300"
               >
                 <Mail size={20} />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 6398769763"
+                title="Chat on WhatsApp (6398769763)"
+                className="w-10 h-10 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-md hover:shadow-[#25D366]/40 hover:-translate-y-1 hover:scale-110 transition-all duration-300"
+              >
+                <WhatsAppIcon size={20} />
               </a>
             </div>
           </div>
