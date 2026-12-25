@@ -1,11 +1,17 @@
-import React, { useRef, useState } from 'react';
-import { motion, useInView, AnimatePresence } from 'motion/react';
-import { Github } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Github, Eye, ArrowRight, X } from 'lucide-react';
 import projectWeatherApp from '../assets/images/project_weather_app_1785227708626.jpg';
 import projectSnakeGame from '../assets/images/project_snake_game_1785227726768.jpg';
 import projectSpotify from '../assets/images/spotify_web_app_1791354126800.jpg';
 import projectColorGenerator from '../assets/images/project_color_generator_1791355353912.jpg';
 import projectAvatarGenerator from '../assets/images/project_avatar_generator_1791355374461.jpg';
+import {
+  GRAPHIC_DESIGN_SAMPLES,
+  DATA_ENTRY_SAMPLES,
+  type DataEntryPreviewType,
+} from '../data/newServicesData';
+import SpreadsheetPreview from './SpreadsheetPreview';
 
 const projects = [
   // Frontend Projects
@@ -175,19 +181,87 @@ const projects = [
   }
 ];
 
-const categories = ['All', 'Frontend', 'Backend', 'Fullstack'];
+const categories = [
+  'All Projects',
+  'Full stack project',
+  'Frontend Development',
+  'Backend Development',
+  'Graphic Design',
+  'Data Entry',
+] as const;
 
-export default function Projects() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [activeCategory, setActiveCategory] = useState('All');
+type PortfolioCategory = (typeof categories)[number];
 
-  const filteredProjects = projects.filter(
-    (project) => activeCategory === 'All' || project.category === activeCategory
+interface GalleryItem {
+  title: string;
+  description: string;
+  image?: string;
+  previewType?: DataEntryPreviewType;
+  tech: string[];
+  category: Exclude<PortfolioCategory, 'All Projects'>;
+  github?: string;
+  isSample?: boolean;
+  sampleLabel?: string;
+}
+
+const mapExistingCategory = (cat: string): Exclude<PortfolioCategory, 'All Projects'> => {
+  if (cat === 'Fullstack') return 'Full stack project';
+  if (cat === 'Backend') return 'Backend Development';
+  return 'Frontend Development';
+};
+
+const allGalleryItems: GalleryItem[] = [
+  ...projects.map((p) => ({
+    title: p.title,
+    description: p.description,
+    image: p.image,
+    tech: p.tech,
+    category: mapExistingCategory(p.category),
+    github: p.github,
+    isSample: false,
+  })),
+  ...GRAPHIC_DESIGN_SAMPLES.map((g) => ({
+    title: g.title,
+    description: g.description,
+    image: g.image,
+    tech: g.deliverables,
+    category: 'Graphic Design' as const,
+    isSample: true,
+    sampleLabel: 'Sample Work',
+  })),
+  ...DATA_ENTRY_SAMPLES.map((d) => ({
+    title: d.title,
+    description: d.description,
+    previewType: d.previewType,
+    tech: d.tools,
+    category: 'Data Entry' as const,
+    isSample: true,
+    sampleLabel: 'Sample Work · Fictional Data',
+  })),
+];
+
+interface ProjectsProps {
+  onHireService?: (service: string) => void;
+}
+
+export default function Projects({ onHireService }: ProjectsProps) {
+  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>('All Projects');
+  const [previewItem, setPreviewItem] = useState<GalleryItem | null>(null);
+
+  const filteredProjects = allGalleryItems.filter(
+    (project) => activeCategory === 'All Projects' || project.category === activeCategory
   );
 
+  const handleHire = (service: string) => {
+    if (onHireService) {
+      onHireService(service);
+    } else {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section id="projects" className="py-24 bg-transparent" ref={ref}>
+    <section id="projects" className="py-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">My Projects</h2>
@@ -198,6 +272,7 @@ export default function Projects() {
             {categories.map((category) => (
               <button
                 key={category}
+                type="button"
                 onClick={() => setActiveCategory(category)}
                 className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   activeCategory === category
@@ -216,7 +291,7 @@ export default function Projects() {
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <motion.div
                 layout
                 key={project.title}
@@ -226,15 +301,41 @@ export default function Projects() {
                 transition={{ duration: 0.4 }}
                 className="glass-card group overflow-hidden flex flex-col h-full"
               >
-                <div className="relative h-48 overflow-hidden">
-                  <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10 duration-300"></div>
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                </div>
+                {project.previewType ? (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewItem(project)}
+                    className="relative h-48 overflow-hidden bg-slate-100 dark:bg-slate-900 p-3 flex items-center justify-center text-left w-full cursor-pointer"
+                  >
+                    <div className="w-full pointer-events-none scale-[0.98] origin-center">
+                      <SpreadsheetPreview type={project.previewType} compact />
+                    </div>
+                    <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-emerald-700/90 text-white text-[10px] font-semibold uppercase tracking-wide shadow-sm">
+                      {project.sampleLabel || 'Sample Work'}
+                    </span>
+                    <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors z-10 flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-semibold shadow-md">
+                        <Eye size={13} /> Open Demo
+                      </span>
+                    </div>
+                  </button>
+                ) : (
+                  <div className="relative h-48 overflow-hidden">
+                    <div className="absolute inset-0 bg-slate-900/20 group-hover:bg-transparent transition-colors z-10 duration-300"></div>
+                    <img 
+                      src={project.image} 
+                      alt={project.title} 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      loading="lazy"
+                    />
+                    {project.isSample && (
+                      <span className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-semibold uppercase tracking-wide">
+                        {project.sampleLabel || 'Sample Work'}
+                      </span>
+                    )}
+                  </div>
+                )}
                 
                 <div className="p-6 flex-1 flex flex-col">
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
@@ -255,23 +356,109 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-4 mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <a 
-                      href={project.github} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors"
-                    >
-                      <Github size={16} /> GitHub
-                    </a>
+                  <div className="flex items-center justify-between gap-4 mt-auto pt-4 border-t border-slate-200 dark:border-slate-800">
+                    {project.isSample ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setPreviewItem(project)}
+                          className="flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors cursor-pointer"
+                        >
+                          <Eye size={16} /> Preview Sample
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleHire(project.category)}
+                          className="flex items-center gap-1 text-sm font-semibold text-primary hover:text-secondary transition-colors cursor-pointer"
+                        >
+                          Hire Me <ArrowRight size={14} />
+                        </button>
+                      </>
+                    ) : (
+                      <a 
+                        href={project.github} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-primary transition-colors"
+                      >
+                        <Github size={16} /> GitHub
+                      </a>
+                    )}
                   </div>
-                  
                 </div>
               </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Preview Modal for Graphic Design & Data Entry Samples */}
+      <AnimatePresence>
+        {previewItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewItem(null)}
+            className="fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-4xl w-full overflow-hidden border border-slate-200 dark:border-slate-700"
+            >
+              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-primary">
+                    {previewItem.sampleLabel || 'Sample Work'} · {previewItem.category}
+                  </span>
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                    {previewItem.title}
+                  </h4>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewItem(null)}
+                  aria-label="Close preview"
+                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="p-5 bg-slate-50 dark:bg-slate-950 max-h-[65vh] overflow-y-auto">
+                {previewItem.previewType ? (
+                  <SpreadsheetPreview type={previewItem.previewType} />
+                ) : (
+                  <img
+                    src={previewItem.image}
+                    alt={previewItem.title}
+                    referrerPolicy="no-referrer"
+                    className="max-h-[55vh] w-full object-contain rounded-xl mx-auto"
+                  />
+                )}
+              </div>
+              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
+                  {previewItem.description}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const targetCategory = previewItem.category;
+                    setPreviewItem(null);
+                    handleHire(targetCategory);
+                  }}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors cursor-pointer shrink-0"
+                >
+                  Hire Me <ArrowRight size={15} />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

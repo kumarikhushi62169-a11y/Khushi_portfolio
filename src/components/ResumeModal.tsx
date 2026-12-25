@@ -62,7 +62,7 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
     doc.setFont('times', 'normal');
     doc.setFontSize(9.5);
     doc.setTextColor(0, 0, 0);
-    const profileText = 'I am a passionate and dedicated Full Stack Web Developer with a strong foundation in modern web and mobile application engineering. Skilled in React.js, JavaScript, Node.js, Express.js, Flutter, RESTful APIs, and relational/NoSQL databases (MySQL, MongoDB, PostgreSQL). Currently pursuing advanced proficiencies in Data Analysis and Graphic Design, bridging technical problem-solving with analytical insights and creative visual design to deliver scalable, high-performance, and user-centric software solutions, dedicated to making user-friendly websites.';
+    const profileText = 'I am a passionate and dedicated Full Stack Web Developer with a strong foundation in modern web and mobile application engineering. Skilled in React.js, Next.js, TypeScript, JavaScript, Node.js, Express.js, Flutter, RESTful APIs, and relational/NoSQL databases (MySQL, MongoDB, PostgreSQL), along with Graphic Design (Canva) and Data Entry (Excel, Google Sheets) to deliver scalable, user-friendly digital solutions.';
     const splitProfile = doc.splitTextToSize(profileText, contentWidth);
     doc.text(splitProfile, leftMargin, y);
     y += splitProfile.length * 4.3 + 3.0;
@@ -141,11 +141,13 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
     // SKILLS
     renderSectionHeader('Skills');
     const skillList = [
-      { label: 'Frontend & Mobile: ', val: 'HTML, CSS, JavaScript, React.js, Tailwind CSS, Flutter' },
+      { label: 'Frontend & Mobile: ', val: 'HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, Flutter' },
       { label: 'Backend: ', val: 'Node.js, Express.js, RESTful APIs, JWT Authentication' },
       { label: 'Databases: ', val: 'MySQL, MongoDB, PostgreSQL, Oracle, Firebase' },
-      { label: 'Languages: ', val: 'JavaScript, Java, Python, C, C++, SQL' },
-      { label: 'Currently Pursuing: ', val: 'Data Analysis, Graphic Design' },
+      { label: 'Languages: ', val: 'JavaScript, TypeScript, Java, Python, C, C++, SQL' },
+      { label: 'Graphic Design: ', val: 'Canva, Logo Design, Social Media Posts, Thumbnails, Banners, Posters, Flyers, Brochures, Business Cards' },
+      { label: 'Data Entry: ', val: 'Microsoft Excel, Google Sheets, PDF to Excel/Word, Data Formatting & Cleaning' },
+      { label: 'Currently Pursuing: ', val: 'Data Analysis' },
       { label: 'Tools: ', val: 'Git, GitHub, VS Code, Postman, Docker, Vercel' },
       { label: 'AI & Developer Tools: ', val: 'ChatGPT, OpenAI Codex, Cursor AI, GitHub Copilot, Claude' }
     ];
@@ -155,8 +157,9 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
       doc.text(s.label, leftMargin, y);
       const labelW = doc.getTextWidth(s.label);
       doc.setFont('times', 'normal');
-      doc.text(s.val, leftMargin + labelW, y);
-      y += 4.2;
+      const wrappedVal = doc.splitTextToSize(s.val, contentWidth - labelW);
+      doc.text(wrappedVal, leftMargin + labelW, y);
+      y += wrappedVal.length * 4.2;
     });
     y += 3.0;
 
@@ -185,14 +188,6 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
         bullets: [
           'Developed a full-stack real-time messaging platform with private and group chat functionalities.',
           'Implemented real-time bidirectional communication using Socket.io for instant messaging.'
-        ]
-      },
-      {
-        name: 'Hospital Website',
-        tech: 'React.js, Node.js, Express.js',
-        bullets: [
-          'Created a comprehensive platform for scheduling appointments and managing patient records.',
-          'Implemented role-based access control and backend endpoints to automate patient queues and staff schedules.'
         ]
       }
     ];
@@ -380,7 +375,7 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                 <div className="mb-6">
                   <h2 className="text-lg font-bold uppercase border-b-2 border-black mb-3 text-black">Profile</h2>
                   <p className="text-sm leading-relaxed text-black">
-                    I am a passionate and dedicated Full Stack Web Developer with a strong foundation in modern web and mobile application engineering. Skilled in React.js, JavaScript, Node.js, Express.js, Flutter, RESTful APIs, and relational/NoSQL databases (MySQL, MongoDB, PostgreSQL). Currently pursuing advanced proficiencies in Data Analysis and Graphic Design, bridging technical problem-solving with analytical insights and creative visual design to deliver scalable, high-performance, and user-centric software solutions, dedicated to making user-friendly websites.
+                    I am a passionate and dedicated Full Stack Web Developer with a strong foundation in modern web and mobile application engineering. Skilled in React.js, Next.js, TypeScript, JavaScript, Node.js, Express.js, Flutter, RESTful APIs, and relational/NoSQL databases (MySQL, MongoDB, PostgreSQL), along with Graphic Design (Canva) and Data Entry (Excel, Google Sheets) to deliver scalable, user-friendly digital solutions.
                   </p>
                 </div>
 
@@ -449,13 +444,15 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                 <div className="mb-6">
                   <h2 className="text-lg font-bold uppercase border-b-2 border-black mb-3 text-black">Skills</h2>
                   <div className="text-sm text-black space-y-1">
-                    <p><span className="font-bold">Frontend & Mobile:</span> HTML, CSS, JavaScript, React.js, Tailwind CSS, Flutter</p>
+                    <p><span className="font-bold">Frontend &amp; Mobile:</span> HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, Flutter</p>
                     <p><span className="font-bold">Backend:</span> Node.js, Express.js, RESTful APIs, JWT Authentication</p>
                     <p><span className="font-bold">Databases:</span> MySQL, MongoDB, PostgreSQL, Oracle, Firebase</p>
-                    <p><span className="font-bold">Languages:</span> JavaScript, Java, Python, C, C++, SQL</p>
-                    <p><span className="font-bold">Currently Pursuing:</span> Data Analysis, Graphic Design</p>
+                    <p><span className="font-bold">Languages:</span> JavaScript, TypeScript, Java, Python, C, C++, SQL</p>
+                    <p><span className="font-bold">Graphic Design:</span> Canva, Logo Design, Social Media Posts, Thumbnails, Banners, Posters, Flyers, Brochures, Business Cards</p>
+                    <p><span className="font-bold">Data Entry:</span> Microsoft Excel, Google Sheets, PDF to Excel/Word, Data Formatting &amp; Cleaning</p>
+                    <p><span className="font-bold">Currently Pursuing:</span> Data Analysis</p>
                     <p><span className="font-bold">Tools:</span> Git, GitHub, VS Code, Postman, Docker, Vercel</p>
-                    <p><span className="font-bold">AI & Developer Tools:</span> ChatGPT, OpenAI Codex, Cursor AI, GitHub Copilot, Claude</p>
+                    <p><span className="font-bold">AI &amp; Developer Tools:</span> ChatGPT, OpenAI Codex, Cursor AI, GitHub Copilot, Claude</p>
                   </div>
                 </div>
 
@@ -485,7 +482,7 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                     </ul>
                   </div>
 
-                  <div className="mb-4">
+                  <div>
                     <div className="flex justify-between items-baseline mb-1">
                       <h3 className="font-bold text-black text-base">Real-Time Chat Application</h3>
                       <span className="text-sm text-black italic">React.js, Node.js, Socket.io, MySQL</span>
@@ -494,18 +491,6 @@ export default function ResumeModal({ isOpen, onClose }: { isOpen: boolean, onCl
                       <li>Developed a full-stack real-time messaging platform with private and group chat functionalities.</li>
                       <li>Implemented real-time bidirectional communication using Socket.io for instant messaging.</li>
                       <li>Integrated secure user authentication and message history storage capabilities.</li>
-                    </ul>
-                  </div>
-                  
-                  <div>
-                    <div className="flex justify-between items-baseline mb-1">
-                      <h3 className="font-bold text-black text-base">Hospital Website</h3>
-                      <span className="text-sm text-black italic">React.js, Node.js, Express.js</span>
-                    </div>
-                    <ul className="list-disc list-outside ml-4 text-sm text-black space-y-1">
-                      <li>Created a comprehensive platform for scheduling appointments and managing patient records.</li>
-                      <li>Implemented role-based access control for administrators, doctors, and patients.</li>
-                      <li>Developed backend endpoints to automate patient queues and track staff schedules.</li>
                     </ul>
                   </div>
                 </div>

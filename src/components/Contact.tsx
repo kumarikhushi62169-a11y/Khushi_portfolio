@@ -1,18 +1,44 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'motion/react';
 import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
 
-export default function Contact() {
+const SERVICE_OPTIONS = [
+  'Full Stack Development',
+  'Frontend Development',
+  'Backend Development',
+  'Graphic Design',
+  'Data Entry',
+  'Other Inquiry',
+];
+
+interface ContactProps {
+  selectedService?: string;
+}
+
+export default function Contact({ selectedService }: ContactProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [validationAlert, setValidationAlert] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState({ title: 'Message Sent!', desc: 'Your message has been sent to kumarikhushi62169@gmail.com.' });
   const [submitError, setSubmitError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (selectedService && SERVICE_OPTIONS.includes(selectedService)) {
+      setFormData((prev) => ({
+        ...prev,
+        service: selectedService,
+        subject:
+          !prev.subject || prev.subject.endsWith(' Inquiry')
+            ? `${selectedService} Inquiry`
+            : prev.subject,
+      }));
+    }
+  }, [selectedService]);
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -78,6 +104,7 @@ export default function Contact() {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
+          service: formData.service || 'General Inquiry',
           subject: formData.subject,
           message: formData.message,
           _subject: `Portfolio Message from ${formData.name} (${formData.phone}): ${formData.subject}`,
@@ -95,7 +122,7 @@ export default function Contact() {
           desc: 'Your message and phone number have been delivered directly to kumarikhushi62169@gmail.com.'
         });
         setShowToast(true);
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
         setTimeout(() => setShowToast(false), 4500);
       } else if (data.message && data.message.includes('Activation')) {
         setToastMessage({
@@ -103,7 +130,7 @@ export default function Contact() {
           desc: "FormSubmit sent an 'Activate Form' confirmation email to kumarikhushi62169@gmail.com. Please click it once in your Gmail to activate direct forwarding."
         });
         setShowToast(true);
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
         setTimeout(() => setShowToast(false), 6000);
       } else {
         throw new Error(data.message || 'Submission failed');
@@ -117,10 +144,10 @@ export default function Contact() {
   };
 
   const directGmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=kumarikhushi62169@gmail.com&su=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(
-    `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\n\nMessage:\n${formData.message}`
+    `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nService: ${formData.service || 'General Inquiry'}\n\nMessage:\n${formData.message}`
   )}`;
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     if (errors[name]) {
@@ -359,6 +386,26 @@ export default function Contact() {
                   />
                   {errors.subject && <p className="text-xs text-rose-500 font-medium">{errors.subject}</p>}
                 </div>
+              </div>
+
+              <div className="space-y-1.5 mb-6">
+                <label htmlFor="service" className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                  Service Selection
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  value={formData.service}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-white focus:outline-none transition-all cursor-pointer"
+                >
+                  <option value="">Select a Service (Optional)</option>
+                  {SERVICE_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="space-y-1.5 mb-8">

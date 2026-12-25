@@ -19,6 +19,12 @@ import ResumeModal from '../components/ResumeModal';
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<string>('');
+
+  const handleHireService = (service: string) => {
+    setSelectedService(service);
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   // Scroll to top on mount
   useEffect(() => {
@@ -46,13 +52,13 @@ export default function Home() {
             <Hero onOpenResume={() => setIsResumeOpen(true)} />
             <About />
             <Skills />
-            <Projects />
+            <Projects onHireService={handleHireService} />
             <Experience />
             <Education />
             <Certificates />
-            <Services />
+            <Services onHireService={handleHireService} />
             <Testimonials />
-            <Contact />
+            <Contact selectedService={selectedService} />
           </main>
           
           <Footer />
